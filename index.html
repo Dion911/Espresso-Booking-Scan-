@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <title>Lota Kopi — Espresso Booking</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">LK</div>
+        <div class="brandtext">
+          <div class="brandname">Lota Kopi</div>
+          <div class="brandsub">Espresso booking</div>
+        </div>
+      </div>
+      <button class="iconbtn" id="btnHelp" aria-label="Help">?</button>
+    </header>
+
+    <main class="main">
+      <section class="card hero">
+        <h1>Order ahead. Pick up fast.</h1>
+        <p class="muted">Scan → choose your coffee → confirm → send your order.</p>
+        <div class="row">
+          <a class="btn primary" href="#/menu">Start an order</a>
+          <a class="btn" href="#/orders">My orders</a>
+        </div>
+        <div class="mini muted">
+          Tip: For a fully “sent” order, you’ll want a webhook (Google Sheets) or messaging (WhatsApp/SMS).
+        </div>
+      </section>
+
+      <section class="card" id="routeOutlet" aria-live="polite"></section>
+
+      <section class="card subtle" id="footerCard">
+        <div class="mini muted">
+          © <span id="year"></span> Lota Kopi • Offline-ready PWA • v1.0
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="dialog" id="helpDialog">
+    <div class="dialogInner">
+      <h3>How this works</h3>
+      <ol class="muted">
+        <li>Customers scan a QR code that points to your GitHub Pages URL.</li>
+        <li>They create an order and confirm.</li>
+        <li>On submit, the app can: (a) send to a webhook (recommended), or (b) generate a ready-to-send message for WhatsApp/SMS/email.</li>
+      </ol>
+      <p class="muted mini">Admin: open <b>#/admin</b> on your device to set a webhook and view local order logs.</p>
+      <div class="row">
+        <button class="btn primary" id="closeHelp">Got it</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
